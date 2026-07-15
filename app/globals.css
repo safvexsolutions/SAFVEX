@@ -94,4 +94,95 @@ body {
   .reveal-line > span {
     transform: none;
   }
+  .hero-fade {
+    opacity: 1 !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Preloader & page transitions — pure CSS so they run on the browser  */
+/* compositor thread and can never freeze during hydration.            */
+/* ------------------------------------------------------------------ */
+
+.page-enter {
+  animation: page-enter 0.55s var(--ease-out-strong) both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0b12;
+}
+.preloader-leaving {
+  animation: preloader-exit 0.55s var(--ease-in-out-strong) forwards;
+}
+@keyframes preloader-exit {
+  to {
+    transform: translateY(-101%);
+  }
+}
+.preloader-s {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: preloader-draw 0.9s var(--ease-out-strong) 0.1s forwards;
+}
+@keyframes preloader-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.preloader-word {
+  overflow: hidden;
+}
+.preloader-word > span {
+  display: block;
+  transform: translateY(110%);
+  animation: preloader-rise 0.5s var(--ease-out-strong) 0.6s forwards;
+}
+@keyframes preloader-rise {
+  to {
+    transform: none;
+  }
+}
+.preloader-tag {
+  opacity: 0;
+  animation: preloader-fade 0.4s ease 0.85s forwards;
+}
+@keyframes preloader-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .preloader,
+  .preloader-s,
+  .preloader-word > span,
+  .preloader-tag {
+    animation: none !important;
+  }
+  .preloader {
+    display: none;
+  }
+  .preloader-word > span {
+    transform: none;
+  }
+  .preloader-tag {
+    opacity: 1;
+  }
 }

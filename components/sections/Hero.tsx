@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowDown } from "lucide-react";
@@ -18,6 +18,15 @@ const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const [showScene, setShowScene] = useState(false);
+
+  // Mount the 3D field only after the intro and first paint are done, so
+  // parsing three.js never blocks the entrance animations.
+  useEffect(() => {
+    if (reduce) return;
+    const t = setTimeout(() => setShowScene(true), 1300);
+    return () => clearTimeout(t);
+  }, [reduce]);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -58,8 +67,11 @@ export default function Hero() {
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(80%_60%_at_70%_20%,rgba(124,92,255,0.10),transparent_60%),radial-gradient(60%_50%_at_15%_80%,rgba(39,66,245,0.08),transparent_60%)]"
       />
-      {!reduce && (
-        <div className="absolute inset-0 hidden md:block" aria-hidden>
+      {!reduce && showScene && (
+        <div
+          className="absolute inset-0 hidden animate-[preloader-fade_1.2s_ease_forwards] opacity-0 md:block"
+          aria-hidden
+        >
           <HeroScene />
         </div>
       )}
