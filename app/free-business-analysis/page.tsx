@@ -102,6 +102,22 @@ export default function FreeBusinessAnalysisPage() {
                 ],
               },
               {
+                name: "package",
+                label: "Package details",
+                type: "select",
+                placeholder: "Choose a package…",
+                required: false,
+                options: [
+                  "🌱 Starter Growth — monthly · website care, security, AI chatbot & WhatsApp",
+                  "📈 Business Growth — monthly · SEO, Google Business Profile, bookings & reports",
+                  "👑 Premium Growth — monthly · design refresh, advanced SEO & conversion optimisation",
+                  "Basic Build — one-time · custom 5-page website",
+                  "Business Build — one-time · premium branding & lead capture",
+                  "Premium Build — one-time · 3D, AI chatbot & automation suite",
+                  "Not sure yet — recommend for me",
+                ],
+              },
+              {
                 name: "message",
                 label: "Your biggest growth challenge right now",
                 placeholder:

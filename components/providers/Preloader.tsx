@@ -22,13 +22,17 @@ export default function Preloader() {
     if (sessionStorage.getItem("safvex-loaded")) return;
     setShow(true);
     document.body.style.overflow = "hidden";
-    const t = setTimeout(() => {
+    const hide = () => {
       sessionStorage.setItem("safvex-loaded", "1");
       setShow(false);
       document.body.style.overflow = "";
-    }, 1500);
+    };
+    const t = setTimeout(hide, 1500);
+    // Failsafe: whatever happens, never trap the visitor behind the intro.
+    const failsafe = setTimeout(hide, 4000);
     return () => {
       clearTimeout(t);
+      clearTimeout(failsafe);
       setShow(false);
       document.body.style.overflow = "";
     };
