@@ -15,17 +15,21 @@ export default function Preloader() {
 
   useEffect(() => {
     if (reduce) return;
-    // Once per browser tab session — returning visitors go straight in
+    // Once per browser tab session — returning visitors go straight in.
+    // The flag is set only AFTER the intro completes; setting it on mount
+    // breaks under React StrictMode's dev double-mount (the second mount
+    // would skip the hide timer and the veil would stay forever).
     if (sessionStorage.getItem("safvex-loaded")) return;
-    sessionStorage.setItem("safvex-loaded", "1");
     setShow(true);
     document.body.style.overflow = "hidden";
     const t = setTimeout(() => {
+      sessionStorage.setItem("safvex-loaded", "1");
       setShow(false);
       document.body.style.overflow = "";
     }, 1500);
     return () => {
       clearTimeout(t);
+      setShow(false);
       document.body.style.overflow = "";
     };
   }, [reduce]);
