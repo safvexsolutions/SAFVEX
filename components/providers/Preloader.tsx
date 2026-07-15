@@ -23,7 +23,7 @@ export default function Preloader() {
     const t = setTimeout(() => {
       setShow(false);
       document.body.style.overflow = "";
-    }, 2100);
+    }, 1500);
     return () => {
       clearTimeout(t);
       document.body.style.overflow = "";
@@ -72,7 +72,7 @@ export default function Preloader() {
                 initial={{ pathLength: 0 }}
                 animate={{
                   pathLength: 1,
-                  transition: { duration: 1.1, ease: EASE_OUT, delay: 0.15 },
+                  transition: { duration: 0.85, ease: EASE_OUT, delay: 0.1 },
                 }}
               />
             </svg>
@@ -82,7 +82,7 @@ export default function Preloader() {
                 initial={{ y: "110%" }}
                 animate={{
                   y: 0,
-                  transition: { duration: 0.6, ease: EASE_OUT, delay: 0.9 },
+                  transition: { duration: 0.5, ease: EASE_OUT, delay: 0.65 },
                 }}
               >
                 Safvex<span className="text-gradient">.</span>
@@ -93,7 +93,7 @@ export default function Preloader() {
               initial={{ opacity: 0 }}
               animate={{
                 opacity: 1,
-                transition: { duration: 0.5, delay: 1.2 },
+                transition: { duration: 0.4, delay: 0.9 },
               }}
             >
               Helping businesses grow smarter

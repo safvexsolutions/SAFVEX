@@ -101,10 +101,10 @@ export default function Contact() {
             viewport={viewportOnce}
           >
             <LeadForm
-              formName="Contact form"
+              formName="Start Your Project"
               submitLabel="Send message"
               successTitle="Message received — we’re on it."
-              successBody="Expect a reply within one business day. Want to move faster? Continue the conversation on WhatsApp right now."
+              successBody="Expect a reply within one business day. Tap below to send us the same details on WhatsApp for a faster response."
               fields={[
                 {
                   name: "name",
@@ -127,15 +127,58 @@ export default function Contact() {
                   autoComplete: "email",
                 },
                 {
-                  name: "business",
-                  label: "Business type",
-                  placeholder: "e.g. Clinic, restaurant, real estate",
+                  name: "company",
+                  label: "Company / business name",
+                  placeholder: "e.g. Novacare Clinic",
+                  autoComplete: "organization",
+                },
+                {
+                  name: "service",
+                  label: "Service required",
+                  type: "select",
+                  placeholder: "Choose a service…",
+                  options: [
+                    "Website Development",
+                    "AI Automation",
+                    "WhatsApp Automation",
+                    "SEO",
+                    "Google Ads",
+                    "Meta Ads",
+                    "Google Business Profile",
+                    "Lead Generation",
+                    "AI Chatbots",
+                    "Business Automation",
+                    "Custom Software",
+                    "Not sure yet — advise me",
+                  ],
+                },
+                {
+                  name: "package",
+                  label: "Package",
+                  type: "select",
+                  placeholder: "Choose a package…",
+                  required: false,
+                  options: [
+                    "Starter Growth (monthly)",
+                    "Business Growth (monthly)",
+                    "Premium Growth (monthly)",
+                    "Basic Build (one-time)",
+                    "Business Build (one-time)",
+                    "Premium Build (one-time)",
+                    "Not sure yet",
+                  ],
+                },
+                {
+                  name: "city",
+                  label: "City / country",
+                  placeholder: "e.g. Pune, India",
+                  wide: true,
                 },
                 {
                   name: "message",
-                  label: "What do you want to achieve?",
+                  label: "Your business details & what you want to achieve",
                   placeholder:
-                    "More customers, a premium website, automated follow-ups…",
+                    "Tell us about your business — more customers, a premium website, automated follow-ups…",
                   type: "textarea",
                 },
               ]}

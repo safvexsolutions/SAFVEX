@@ -17,7 +17,7 @@ Requires Node.js 18.17+.
 Almost everything you'd want to change lives in two files:
 
 1. **`lib/site.ts`** — business name, email, WhatsApp number, location, social links, Calendly URL, and every prefilled WhatsApp message. Change your number here once and every CTA on the site updates.
-2. **`.env.local`** — your live domain, WhatsApp number, and EmailJS credentials. Both forms (Contact + Free Business Analysis) submit through [EmailJS](https://www.emailjs.com) directly from the browser — the provided public key is designed to be exposed client-side. **Make sure your EmailJS template includes these variables:** `form_name`, `name`, `phone`, `email`, `business`, `message` — each form field's `name` attribute maps 1:1 to a template variable.
+2. **`.env.local`** — your live domain, WhatsApp number, and EmailJS credentials. Both forms (Contact + Free Business Analysis) submit through [EmailJS](https://www.emailjs.com) directly from the browser — the provided public key is designed to be exposed client-side. **A ready-to-paste email template is included at `emailjs-template.html`** — open it, copy everything, and paste it into EmailJS → Email Templates → your template → Edit Content → Code view. It uses these variables (each maps 1:1 to a form field): `form_name`, `name`, `email`, `phone`, `company`, `service`, `package`, `city`, `message`. After a successful submit, the site also opens WhatsApp with the same details prefilled.
 
 Content lives inside each section component in `components/sections/` (testimonials, FAQ answers, portfolio projects, package features are plain arrays at the top of each file).
 

@@ -46,6 +46,32 @@ export function wa(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
+/** Package enquiry — the exact questionnaire Safvex wants filled in. */
+export function waPackage(pkgName: string) {
+  return wa(
+    [
+      `Hi Safvex! I’m interested in the ${pkgName} package.`,
+      "",
+      "Name:",
+      "Phone:",
+      "Email:",
+      "City/Country:",
+      `Package details: ${pkgName}`,
+      "Your current business details:",
+    ].join("\n")
+  );
+}
+
+/** Form handoff — sends every filled field to WhatsApp after submit. */
+export function waFromForm(formName: string, entries: [string, string][]) {
+  const lines = [
+    `New enquiry — ${formName} (Safvex website)`,
+    "",
+    ...entries.map(([label, value]) => `${label}: ${value}`),
+  ];
+  return wa(lines.join("\n"));
+}
+
 export const waMessages = {
   hero: "Hi Safvex! I'd like a free business analysis.",
   services: "Hi Safvex! I want to know more about your services.",

@@ -7,7 +7,6 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/animations";
 import Button from "@/components/ui/Button";
-import { wa, waMessages } from "@/lib/site";
 
 const links = [
   { href: "/about", label: "About" },
@@ -72,13 +71,8 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Button
-            href={wa(waMessages.float)}
-            external
-            variant="ghost"
-            ariaLabel="Chat on WhatsApp"
-          >
-            WhatsApp
+          <Button href="/free-business-analysis" variant="ghost">
+            Free business analysis
           </Button>
           <Button href="#contact" variant="primary">
             Start your project <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -125,13 +119,13 @@ export default function Navbar() {
             </div>
             <div className="mt-auto flex flex-col gap-3">
               <Button
-                href={wa(waMessages.float)}
-                external
-                variant="whatsapp"
+                href="/free-business-analysis"
+                variant="secondary"
                 size="lg"
                 className="w-full"
+                onClick={() => setOpen(false)}
               >
-                Chat on WhatsApp
+                Free business analysis
               </Button>
               <Button href="#contact" size="lg" className="w-full" onClick={() => setOpen(false)}>
                 Start a project

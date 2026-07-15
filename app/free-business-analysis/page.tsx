@@ -54,7 +54,7 @@ export default function FreeBusinessAnalysisPage() {
             formName="Free Business Analysis"
             submitLabel="Book my free analysis"
             successTitle="Booked — check your WhatsApp."
-            successBody="We'll confirm your slot within a few hours. Prefer to talk right away? Message us on WhatsApp and we'll get started."
+            successBody="We’ll confirm your slot within a few hours. Tap below to send us your details on WhatsApp and we’ll get started right away."
             fields={[
               {
                 name: "name",
@@ -77,9 +77,29 @@ export default function FreeBusinessAnalysisPage() {
                 autoComplete: "email",
               },
               {
-                name: "business",
-                label: "Business type & city",
-                placeholder: "e.g. Dental clinic, Pune",
+                name: "company",
+                label: "Company / business name",
+                placeholder: "e.g. Novacare Clinic",
+                autoComplete: "organization",
+              },
+              {
+                name: "city",
+                label: "City / country",
+                placeholder: "e.g. Pune, India",
+              },
+              {
+                name: "service",
+                label: "What are you most interested in?",
+                type: "select",
+                placeholder: "Choose one…",
+                options: [
+                  "Website Development",
+                  "AI Automation",
+                  "WhatsApp Automation",
+                  "SEO & Visibility",
+                  "Ads & Lead Generation",
+                  "Everything — full analysis",
+                ],
               },
               {
                 name: "message",
