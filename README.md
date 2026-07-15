@@ -62,51 +62,68 @@ Title template, meta description, canonical, Open Graph + Twitter cards, and fou
 
 > **Add before launch:** a real `public/og.png` (1200×630) — the metadata already points to it.
 
-## Deploying to Vercel
+## Deploying to GitHub Pages (free hosting + your own domain)
 
-### 1. Push to GitHub
+The repo ships with a GitHub Actions workflow (`.github/workflows/deploy.yml`)
+that builds the site and publishes it to GitHub Pages on every push to `main`.
 
-The repository is already initialized with a clean first commit and the remote set to
-`https://github.com/safvexsolutions/SAFVEX.git`. From the project folder just run:
+### 1. Push the code
+
+The repository is already initialized with the remote set to
+`https://github.com/safvexsolutions/SAFVEX.git`. From the project folder:
 
 ```bash
 git push -u origin main
 ```
 
-(Sign in with your GitHub credentials or a personal access token when prompted.)
+(Sign in with your GitHub account or a personal access token when prompted.)
 
-### 2. Import to Vercel
+### 2. Turn on GitHub Pages
 
-1. Go to [vercel.com/new](https://vercel.com/new) and sign in with GitHub.
-2. Import the `safvex` repository. Vercel auto-detects Next.js — leave build settings untouched.
-3. Under **Environment Variables**, add:
-   - `NEXT_PUBLIC_SITE_URL` → `https://yourdomain.com`
-   - `NEXT_PUBLIC_WHATSAPP_NUMBER` → your number, country code, digits only (e.g. `919812345678`)
-   - `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` → form delivery (defaults are baked in from `lib/site.ts`)
-4. Click **Deploy**. You'll get a live `*.vercel.app` URL in about a minute.
+1. Open the repo on github.com → **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Go to the **Actions** tab — the "Deploy to GitHub Pages" workflow will be
+   running (or re-run it). When it finishes, your site is live at
+   `https://safvexsolutions.github.io/SAFVEX/`.
 
-Every future `git push` to `main` deploys automatically; pull requests get preview URLs.
+Every future `git push` to `main` redeploys automatically.
 
 ### 3. Connect your custom domain
 
-1. In the Vercel project: **Settings → Domains → Add**, enter `yourdomain.com`.
-2. At your registrar (GoDaddy, Namecheap, Hostinger, etc.), add the records Vercel shows you:
-   - **A record:** host `@` → `76.76.21.21`
-   - **CNAME:** host `www` → `cname.vercel-dns.com`
-3. Wait for DNS to propagate (minutes to a few hours). Vercel provisions HTTPS automatically.
-4. In Vercel's domain settings, set your preferred domain (e.g. redirect `www` → apex) so you serve one canonical URL.
+1. In **Settings → Pages → Custom domain**, enter your domain
+   (e.g. `safvex.com`) and save. GitHub creates a CNAME file for you.
+2. At your domain registrar (GoDaddy, Hostinger, Namecheap, etc.) add:
+   - **Four A records** for host `@`:
+     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - **One CNAME record** for host `www` → `safvexsolutions.github.io`
+3. Wait for DNS to propagate (minutes to a few hours). Back in
+   **Settings → Pages**, wait for the DNS check to pass, then tick
+   **Enforce HTTPS**.
+4. Update `NEXT_PUBLIC_SITE_URL` (see below) to your domain and push once
+   more so metadata, sitemap, and schema use the final URL.
 
-### 4. Post-launch checklist
+The workflow handles paths automatically: on the `github.io/SAFVEX` URL it
+builds with the `/SAFVEX` base path; once your custom domain is attached it
+rebuilds at the root. No config changes needed.
 
-- [ ] Update `NEXT_PUBLIC_SITE_URL` to the final domain and redeploy
-- [ ] Verify the site in [Google Search Console](https://search.google.com/search-console) and submit `https://yourdomain.com/sitemap.xml`
+### 4. Site URL for metadata
+
+Set the production URL used in metadata/sitemap/schema by adding a repository
+variable or editing the fallback in `lib/site.ts`. Simplest: in `lib/site.ts`
+change the fallback `https://safvex.com` to your real domain.
+
+### 5. Post-launch checklist
+
 - [ ] Test both forms end-to-end (check your EmailJS dashboard + inbox)
+- [ ] In EmailJS → Account → Security: if "allowed origins" is enabled, add your domain
 - [ ] Replace the founder name placeholder in `lib/site.ts`
 - [ ] Tap every WhatsApp CTA on a real phone
-- [ ] Validate OG cards at [opengraph.xyz](https://www.opengraph.xyz)
-- [ ] Run Lighthouse (Chrome DevTools → Lighthouse) on the production URL
-- [ ] Set up Google Business Profile and link the new domain
-- [ ] Add GA4 / Meta Pixel if you run ads (a `<Script>` in `app/layout.tsx`)
+- [ ] Verify the site in [Google Search Console](https://search.google.com/search-console) and submit `https://yourdomain.com/sitemap.xml`
+- [ ] Validate OG cards at [opengraph.xyz](https://www.opengraph.xyz) (add a real `public/og.png`, 1200×630)
+- [ ] Run Lighthouse (Chrome DevTools) on the live URL
+
+> **Note:** the project also works on Vercel with zero changes if you ever
+> switch — import the repo at vercel.com/new.
 
 ## Performance notes
 
