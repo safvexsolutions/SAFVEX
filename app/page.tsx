@@ -4,7 +4,7 @@ import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import Hero from "@/components/sections/Hero";
 import Trust from "@/components/sections/Trust";
 import About from "@/components/sections/About";
-import Services, { services } from "@/components/sections/Services";
+import Services from "@/components/sections/Services";
 import Results from "@/components/sections/Results";
 import Industries from "@/components/sections/Industries";
 import WhySafvex from "@/components/sections/WhySafvex";
@@ -13,10 +13,11 @@ import Testimonials from "@/components/sections/Testimonials";
 import Portfolio from "@/components/sections/Portfolio";
 import PremiumShowcase from "@/components/sections/PremiumShowcase";
 import Packages from "@/components/sections/Packages";
-import FAQ, { faqs } from "@/components/sections/FAQ";
+import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Contact from "@/components/sections/Contact";
 import { servicesSchema, faqSchema } from "@/lib/schema";
+import { services, faqs } from "@/lib/content";
 
 export default function HomePage() {
   return (

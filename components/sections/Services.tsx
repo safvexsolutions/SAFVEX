@@ -1,97 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { LucideIcon } from "lucide-react";
 import {
-  Share2,
-  Bot,
-  Globe,
-  MessageSquare,
-  Search,
-  MousePointerClick,
-  Megaphone,
-  MapPin,
-  Magnet,
-  Compass,
-  MessagesSquare,
-  Workflow,
-  Code2,
   ArrowUpRight,
 } from "lucide-react";
+import { services } from "@/lib/content";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { wa, waMessages } from "@/lib/site";
 import { fadeUp, viewportOnce } from "@/lib/animations";
-
-type Service = {
-  icon: LucideIcon;
-  title: string;
-  blurb: string;
-  soon?: boolean;
-};
-
-export const services: Service[] = [
-  {
-    icon: Bot,
-    title: "AI Automation",
-    blurb: "Repetitive work handled by AI — follow-ups, bookings, reports.",
-  },
-  {
-    icon: Globe,
-    title: "Website Development",
-    blurb: "Premium, fast websites engineered to convert visitors into leads.",
-  },
-  {
-    icon: MessageSquare,
-    title: "WhatsApp Automation",
-    blurb: "Instant replies, smart routing, and broadcasts your customers read.",
-  },
-  {
-    icon: Search,
-    title: "SEO",
-    blurb: "Rank for the searches your buyers actually make.",
-  },
-  {
-    icon: MousePointerClick,
-    title: "Google Ads",
-    blurb: "High-intent traffic with every rupee tracked to a lead.",
-  },
-  {
-    icon: Megaphone,
-    title: "Meta Ads",
-    blurb: "Instagram and Facebook campaigns built around creative that stops thumbs.",
-  },
-  {
-    icon: MapPin,
-    title: "Google Business Profile",
-    blurb: "Own the map pack — reviews, posts, and calls from local search.",
-  },
-  {
-    icon: Magnet,
-    title: "Lead Generation",
-    blurb: "Full-funnel systems that fill your pipeline predictably.",
-  },
-  {
-    icon: Compass,
-    title: "Automation Consulting",
-    blurb: "A roadmap for what to automate first — and what not to.",
-  },
-  {
-    icon: MessagesSquare,
-    title: "AI Chatbots",
-    blurb: "Trained on your business. Answers like your best salesperson.",
-  },
-  {
-    icon: Workflow,
-    title: "Business Automation",
-    blurb: "CRM, invoicing, and ops connected into one quiet machine.",
-  },
-  {
-    icon: Code2,
-    title: "Custom Software",
-    blurb: "Tools built for your exact workflow when off-the-shelf won't do.",
-  },
-];
 
 export default function Services() {
   return (
