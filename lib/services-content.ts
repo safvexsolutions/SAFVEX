@@ -181,7 +181,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "meta-ads",
     name: "Meta Ads",
-    metaTitle: "Meta Ads (Facebook & Instagram) Management — Safvex",
+    metaTitle: "Meta Ads (Facebook & Instagram) Management for Businesses",
     metaDescription:
       "Instagram and Facebook ad campaigns with creative that stops thumbs and targeting that finds buyers. Meta Ads management by Safvex, Nagpur.",
     h1: "Instagram & Facebook ads that stop thumbs and start conversations.",

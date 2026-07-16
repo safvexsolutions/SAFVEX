@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Website Development & AI Automation Company in Nagpur",
   description:
     "Safvex is a Nagpur-based website development and AI automation company helping local businesses get more customers, automate work, and grow smarter. Free business analysis.",
-  alternates: { canonical: "/nagpur" },
+  alternates: { canonical: "/nagpur/" },
 };
 
 const localReasons = [

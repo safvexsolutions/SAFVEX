@@ -91,7 +91,7 @@ Every future `git push` to `main` redeploys automatically.
 ### 3. Connect your custom domain
 
 1. In **Settings → Pages → Custom domain**, enter your domain
-   (e.g. `safvex.com`) and save. GitHub creates a CNAME file for you.
+   (e.g. `safvex.in`) and save. GitHub creates a CNAME file for you.
 2. At your domain registrar (GoDaddy, Hostinger, Namecheap, etc.) add:
    - **Four A records** for host `@`:
      `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
@@ -110,7 +110,7 @@ rebuilds at the root. No config changes needed.
 
 Set the production URL used in metadata/sitemap/schema by adding a repository
 variable or editing the fallback in `lib/site.ts`. Simplest: in `lib/site.ts`
-change the fallback `https://safvex.com` to your real domain.
+change the fallback `https://safvex.in` to your real domain.
 
 ### 5. Post-launch checklist
 

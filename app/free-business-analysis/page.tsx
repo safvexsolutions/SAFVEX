@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free Business Analysis",
   description:
     "Book a free 30-minute business analysis. We'll show you exactly where your business is losing time and customers — and the system that fixes it.",
-  alternates: { canonical: "/free-business-analysis" },
+  alternates: { canonical: "/free-business-analysis/" },
 };
 
 const covers = [

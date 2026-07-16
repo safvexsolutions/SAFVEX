@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Safvex is a business growth company combining intelligent technology with strategic thinking. Meet the team helping businesses grow smarter.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about/" },
 };
 
 const philosophy = [

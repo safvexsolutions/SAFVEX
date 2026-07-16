@@ -25,7 +25,7 @@ export function generateMetadata({
   return {
     title: page.metaTitle,
     description: page.metaDescription,
-    alternates: { canonical: `/services/${page.slug}` },
+    alternates: { canonical: `/services/${page.slug}/` },
     openGraph: {
       title: page.metaTitle,
       description: page.metaDescription,

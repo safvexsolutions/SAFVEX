@@ -8,7 +8,7 @@ export const site = {
   tagline: "Helping Businesses Grow Smarter",
   description:
     "Safvex helps businesses attract more customers, automate repetitive work, and build a stronger digital presence through intelligent AI automation, high-performance websites, and growth-focused digital solutions.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://safvex.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.safvex.in",
   email: "safvexsolutions@gmail.com",
   phone: "+917776900037",
   phoneDisplay: "+91 77769 00037",
