@@ -14,7 +14,11 @@ export default function About() {
   // Gentle parallax on the card stack
   useEffect(() => {
     const el = rootRef.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    if (
+      !el ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(min-width: 1024px)").matches
+    )
       return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>(".about-card").forEach((card, i) => {

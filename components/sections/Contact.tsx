@@ -171,7 +171,7 @@ export default function Contact() {
                 {
                   name: "city",
                   label: "City / country",
-                  placeholder: "e.g. Pune, India",
+                  placeholder: "e.g. Nagpur, India",
                   wide: true,
                 },
                 {

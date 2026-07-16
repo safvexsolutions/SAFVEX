@@ -5,6 +5,18 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { services } from "@/lib/content";
+import { servicePages } from "@/lib/services-content";
+
+const slugByTitle: Record<string, string> = {
+  "Website Development": "website-development",
+  "AI Automation": "ai-automation",
+  "WhatsApp Automation": "whatsapp-automation",
+  SEO: "seo-services",
+  "Google Ads": "google-ads",
+  "Meta Ads": "meta-ads",
+  "Google Business Profile": "google-business-profile",
+  "Lead Generation": "lead-generation",
+};
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { wa, waMessages } from "@/lib/site";
@@ -38,7 +50,7 @@ export default function Services() {
             viewport={viewportOnce}
           >
             <a
-              href={s.soon ? undefined : "#contact"}
+              href={s.soon ? undefined : slugByTitle[s.title] ? `/services/${slugByTitle[s.title]}` : "#contact"}
               aria-disabled={s.soon || undefined}
               className="group relative flex h-full flex-col rounded-2.5xl border border-line bg-white p-7 transition-[transform,box-shadow,border-color] duration-300 ease-out-strong hover:-translate-y-1.5 hover:border-transparent hover:shadow-lift motion-reduce:hover:translate-y-0"
             >

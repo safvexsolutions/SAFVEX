@@ -13,7 +13,7 @@ export const site = {
   phone: "+917776900037",
   phoneDisplay: "+91 77769 00037",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "917776900037",
-  location: "Pune, India — serving clients worldwide",
+  location: "Nagpur, India — serving clients worldwide",
   founded: "2023",
   social: {
     instagram: "https://instagram.com/safvex",
@@ -22,8 +22,7 @@ export const site = {
   },
   calendly: "https://calendly.com/safvex/consultation",
   founder: {
-    // TODO: replace with the founder’s real name before launch
-    name: "Founder, Safvex",
+    name: "Saffalya Purohit",
     role: "Founder & Growth Strategist",
     bio: "An engineer by training and currently pursuing an MBA, he built Safvex on a simple conviction: technology should produce business results, not complexity. He combines an engineer’s discipline for systems with a business student’s obsession with ROI — which is why every Safvex project starts with your numbers, not your homepage.",
     education: ["Engineering graduate", "MBA (pursuing)"],

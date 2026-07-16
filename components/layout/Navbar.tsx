@@ -38,18 +38,19 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300",
-        scrolled
-          ? "bg-paper/80 shadow-[0_1px_0_rgba(11,11,18,0.06)] backdrop-blur-xl"
-          : "bg-transparent"
-      )}
-    >
-      <nav
-        aria-label="Main"
-        className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 md:px-8"
+    <header className="fixed inset-x-0 top-0 z-[60]">
+      <div
+        className={cn(
+          "transition-[background-color,box-shadow,backdrop-filter] duration-300",
+          scrolled
+            ? "bg-paper/85 shadow-[0_1px_0_rgba(11,11,18,0.06)] backdrop-blur-md"
+            : "bg-transparent"
+        )}
       >
+        <nav
+          aria-label="Main"
+          className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 md:px-8"
+        >
         <Link
           href="/"
           className="font-display text-xl font-bold tracking-tight text-ink"
@@ -88,7 +89,8 @@ export default function Navbar() {
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
-      </nav>
+        </nav>
+      </div>
 
       <AnimatePresence>
         {open && (
@@ -97,7 +99,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: reduce ? 0 : -8 }}
             animate={{ opacity: 1, y: 0, transition: { duration: 0.25, ease: EASE_OUT } }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            className="fixed inset-x-0 top-[72px] bottom-0 z-40 flex flex-col bg-paper px-6 pb-8 pt-4 lg:hidden"
+            className="fixed inset-x-0 top-[72px] bottom-0 z-[70] flex flex-col overflow-y-auto bg-paper px-6 pb-8 pt-4 lg:hidden"
           >
             <div className="flex flex-col divide-y divide-line">
               {links.map((l, i) => (

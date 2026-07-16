@@ -30,7 +30,7 @@ export default function WhatsAppFloat() {
           animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.3, ease: EASE_OUT } }}
           exit={{ opacity: 0, scale: reduce ? 1 : 0.95, transition: { duration: 0.15 } }}
           whileTap={{ scale: 0.95 }}
-          className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-ink shadow-lift md:bottom-8 md:right-8"
+          className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-ink shadow-lift md:bottom-8 md:right-8"
         >
           <MessageCircle className="h-6 w-6" aria-hidden />
         </motion.a>

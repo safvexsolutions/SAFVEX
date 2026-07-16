@@ -13,6 +13,7 @@ export function organizationSchema() {
     telephone: site.phone,
     foundingDate: site.founded,
     sameAs: Object.values(site.social),
+    founder: { "@type": "Person", name: "Saffalya Purohit" },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
@@ -33,7 +34,7 @@ export function localBusinessSchema() {
     telephone: site.phone,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Pune",
+      addressLocality: "Nagpur",
       addressRegion: "Maharashtra",
       addressCountry: "IN",
     },
