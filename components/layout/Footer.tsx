@@ -3,11 +3,11 @@ import { site, wa, waMessages } from "@/lib/site";
 
 const nav = [
   { href: "/about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#results", label: "Results" },
-  { href: "#work", label: "Work" },
-  { href: "#packages", label: "Packages" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#services", label: "Services" },
+  { href: "/#results", label: "Results" },
+  { href: "/#work", label: "Work" },
+  { href: "/#packages", label: "Packages" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Footer() {

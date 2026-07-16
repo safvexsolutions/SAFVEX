@@ -10,11 +10,11 @@ import Button from "@/components/ui/Button";
 
 const links = [
   { href: "/about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#results", label: "Results" },
-  { href: "#work", label: "Work" },
-  { href: "#packages", label: "Packages" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#services", label: "Services" },
+  { href: "/#results", label: "Results" },
+  { href: "/#work", label: "Work" },
+  { href: "/#packages", label: "Packages" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Navbar() {
@@ -75,7 +75,7 @@ export default function Navbar() {
           <Button href="/free-business-analysis" variant="ghost">
             Free business analysis
           </Button>
-          <Button href="#contact" variant="primary">
+          <Button href="/#contact" variant="primary">
             Start your project <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Button>
         </div>
@@ -129,7 +129,7 @@ export default function Navbar() {
               >
                 Free business analysis
               </Button>
-              <Button href="#contact" size="lg" className="w-full" onClick={() => setOpen(false)}>
+              <Button href="/#contact" size="lg" className="w-full" onClick={() => setOpen(false)}>
                 Start a project
               </Button>
             </div>

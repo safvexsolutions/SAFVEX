@@ -34,11 +34,19 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     // Anchor links scroll through Lenis for consistent easing
     const onClick = (e: MouseEvent) => {
-      const anchor = (e.target as HTMLElement).closest('a[href^="#"]');
+      const anchor = (e.target as HTMLElement).closest(
+        'a[href^="#"], a[href^="/#"]'
+      ) as HTMLAnchorElement | null;
       if (!anchor) return;
-      const id = anchor.getAttribute("href");
-      if (!id || id === "#") return;
-      const el = document.querySelector(id);
+      let href = anchor.getAttribute("href") ?? "";
+      // "/#section" links work from any page; when already on the
+      // homepage, hijack them for a smooth scroll instead of a jump.
+      if (href.startsWith("/#")) {
+        if (window.location.pathname !== "/") return; // let Next navigate home
+        href = href.slice(1);
+      }
+      if (!href || href === "#") return;
+      const el = document.querySelector(href);
       if (el) {
         e.preventDefault();
         lenis.scrollTo(el as HTMLElement, { offset: -72 });
