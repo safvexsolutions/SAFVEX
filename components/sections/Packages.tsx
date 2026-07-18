@@ -28,14 +28,15 @@ type GrowthPlan = {
 
 const growthPlans: GrowthPlan[] = [
   {
-    emoji: "🌱",
-    icon: Sprout,
-    name: "Starter Growth",
-    bestFor: "New businesses and small local businesses.",
+    emoji: "📈",
+    icon: TrendingUp,
+    name: "Business Growth Plan",
+    bestFor: "Businesses that want to generate more leads.",
+    popular: true,
     highlights: [
-      "Full website management & hosting",
-      "Security, backups & monitoring",
-      "AI chatbot & WhatsApp integration",
+      "Google Business Profile + monthly SEO",
+      "Appointment / booking system",
+      "Monthly performance report & strategy call",
     ],
     groups: [
       {
@@ -51,30 +52,6 @@ const growthPlans: GrowthPlan[] = [
         title: "Security",
         items: ["Monthly backup", "Security updates", "Performance monitoring"],
       },
-      { title: "Content", items: ["1 content update every month"] },
-      {
-        title: "Automation",
-        items: ["AI chatbot monitoring", "WhatsApp integration"],
-      },
-      {
-        title: "Support",
-        items: ["Technical support", "Monthly website health check"],
-      },
-    ],
-  },
-  {
-    emoji: "📈",
-    icon: TrendingUp,
-    name: "Business Growth",
-    bestFor: "Businesses that want to generate more leads.",
-    inherits: "Everything in Starter Growth, plus:",
-    popular: true,
-    highlights: [
-      "Google Business Profile + monthly SEO",
-      "Appointment / booking system",
-      "Monthly performance report & strategy call",
-    ],
-    groups: [
       {
         title: "Business visibility",
         items: [
@@ -84,11 +61,11 @@ const growthPlans: GrowthPlan[] = [
       },
       {
         title: "Automation",
-        items: ["AI chatbot monitoring", "Email automation"],
+        items: ["AI chatbot monitoring", "Email automation", "WhatsApp integration"],
       },
       {
         title: "Forms & bookings",
-        items: ["Appointment / booking system", "WhatsApp integration"],
+        items: ["Appointment / booking system"],
       },
       {
         title: "Website updates",
@@ -96,15 +73,18 @@ const growthPlans: GrowthPlan[] = [
       },
       { title: "Reports", items: ["Monthly performance report"] },
       { title: "Consultation", items: ["Monthly growth strategy call"] },
-      { title: "Support", items: ["Priority technical support"] },
+      {
+        title: "Support",
+        items: ["Priority technical support", "Monthly website health check"],
+      },
     ],
   },
   {
     emoji: "👑",
     icon: Crown,
-    name: "Premium Growth",
+    name: "Growth Plus Plan",
     bestFor: "Businesses focused on scaling.",
-    inherits: "Everything in Business Growth, plus:",
+    inherits: "Everything in Business Growth Plan, plus:",
     highlights: [
       "Monthly design refresh (3 updates/month)",
       "Technical + local SEO & conversion optimisation",
@@ -158,21 +138,14 @@ const growthPlans: GrowthPlan[] = [
 
 const buildPackages = [
   {
-    name: "Basic Build",
-    who: "For businesses that need a clean, fast, credible presence.",
+    name: "Business Website",
+    who: "For brands ready to look premium and convert seriously.",
     features: [
       "Custom-designed website (up to 5 pages)",
       "Mobile-first, fast-loading build",
       "On-page SEO foundations",
       "WhatsApp & contact integration",
       "Launch on your domain",
-    ],
-  },
-  {
-    name: "Business Build",
-    who: "For brands ready to look premium and convert seriously.",
-    features: [
-      "Everything in Basic Build",
       "Premium branding & art direction",
       "Advanced animations & interactions",
       "Lead capture & CRM integration",
@@ -181,11 +154,11 @@ const buildPackages = [
     ],
   },
   {
-    name: "Premium Build",
+    name: "Growth Website",
     who: "For businesses that want the site competitors screenshot.",
     highlight: true,
     features: [
-      "Everything in Business Build",
+      "Everything in Business Website",
       "Immersive 3D & scroll storytelling",
       "AI chatbot trained on your business",
       "WhatsApp automation suite",
@@ -391,7 +364,7 @@ export default function Packages() {
         <h3 className="mt-16 text-center font-mono text-eyebrow uppercase text-ink-faint">
           Growth plans · monthly
         </h3>
-        <ul className="mx-auto mt-8 grid max-w-6xl items-start gap-5 lg:grid-cols-3">
+        <ul className="mx-auto mt-8 grid max-w-3xl items-start gap-5 lg:grid-cols-2">
           {growthPlans.map((p, i) => (
             <GrowthCard key={p.name} plan={p} index={i} />
           ))}
@@ -401,7 +374,7 @@ export default function Packages() {
         <h3 className="mt-24 text-center font-mono text-eyebrow uppercase text-ink-faint">
           Fixed build packages · one-time projects
         </h3>
-        <ul className="mx-auto mt-8 grid max-w-6xl items-stretch gap-5 lg:grid-cols-3">
+        <ul className="mx-auto mt-8 grid max-w-3xl items-stretch gap-5 lg:grid-cols-2">
           {buildPackages.map((p, i) => (
             <motion.li
               key={p.name}
