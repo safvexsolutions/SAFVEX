@@ -2,12 +2,13 @@ import Link from "next/link";
 import { site, wa, waMessages } from "@/lib/site";
 
 const nav = [
-  { href: "/about", label: "About" },
+  { href: "/about/", label: "About" },
   { href: "/#services", label: "Services" },
   { href: "/#results", label: "Results" },
   { href: "/#work", label: "Work" },
   { href: "/#packages", label: "Packages" },
   { href: "/#contact", label: "Contact" },
+  { href: "/nagpur/", label: "Nagpur" },
 ];
 
 export default function Footer() {
@@ -82,13 +83,13 @@ export default function Footer() {
           </p>
           <div className="flex gap-6">
             <Link
-              href="/free-business-analysis"
+              href="/free-business-analysis/"
               className="transition-colors duration-200 hover:text-paper"
             >
               Free business analysis
             </Link>
             <Link
-              href="/privacy-policy"
+              href="/privacy-policy/"
               className="transition-colors duration-200 hover:text-paper"
             >
               Privacy policy

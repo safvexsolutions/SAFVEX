@@ -29,7 +29,7 @@ export default function NagpurPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "Nagpur", item: `${site.url}/nagpur` },
+      { "@type": "ListItem", position: 2, name: "Nagpur", item: `${site.url}/nagpur/` },
     ],
   };
 
@@ -55,7 +55,7 @@ export default function NagpurPage() {
             built by a local team, delivered to global standards.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Button href="/free-business-analysis" size="lg">
+            <Button href="/free-business-analysis/" size="lg">
               Get a free business analysis{" "}
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Button>
@@ -94,7 +94,7 @@ export default function NagpurPage() {
             {servicePages.map((s) => (
               <li key={s.slug}>
                 <Link
-                  href={`/services/${s.slug}`}
+                  href={`/services/${s.slug}/`}
                   className="group flex h-full flex-col rounded-2.5xl border border-line bg-white p-6 transition-[border-color,box-shadow] duration-300 hover:border-cobalt/40 hover:shadow-soft"
                 >
                   <span className="font-display text-lg font-semibold text-ink">

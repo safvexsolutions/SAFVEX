@@ -29,7 +29,7 @@ export function generateMetadata({
     openGraph: {
       title: page.metaTitle,
       description: page.metaDescription,
-      url: `${site.url}/services/${page.slug}`,
+      url: `${site.url}/services/${page.slug}/`,
     },
   };
 }
@@ -54,7 +54,7 @@ export default function ServicePageRoute({
       telephone: site.phone,
     },
     areaServed: ["Nagpur", "India", "Worldwide"],
-    url: `${site.url}/services/${page.slug}`,
+    url: `${site.url}/services/${page.slug}/`,
   };
 
   const breadcrumbSchema = {
@@ -72,7 +72,7 @@ export default function ServicePageRoute({
         "@type": "ListItem",
         position: 3,
         name: page.name,
-        item: `${site.url}/services/${page.slug}`,
+        item: `${site.url}/services/${page.slug}/`,
       },
     ],
   };
@@ -114,7 +114,7 @@ export default function ServicePageRoute({
             ))}
           </div>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Button href="/free-business-analysis" size="lg">
+            <Button href="/free-business-analysis/" size="lg">
               Get a free business analysis{" "}
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Button>
@@ -197,7 +197,7 @@ export default function ServicePageRoute({
             {related.map((r) => (
               <li key={r.slug}>
                 <Link
-                  href={`/services/${r.slug}`}
+                  href={`/services/${r.slug}/`}
                   className="inline-block rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-cobalt/40"
                 >
                   {r.name}
@@ -215,7 +215,7 @@ export default function ServicePageRoute({
               you keep the roadmap either way.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/free-business-analysis" variant="inverse" size="lg">
+              <Button href="/free-business-analysis/" variant="inverse" size="lg">
                 Book my free analysis
               </Button>
               <Button

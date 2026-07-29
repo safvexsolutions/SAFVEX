@@ -39,7 +39,7 @@ const channels = [
     icon: CalendarDays,
     title: "Free business analysis",
     note: "30 minutes · zero obligation",
-    href: "/free-business-analysis",
+    href: "/free-business-analysis/",
     external: false,
     tint: "bg-brand-gradient-soft text-iris",
     ring: "hover:border-iris/40",
