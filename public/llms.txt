@@ -1,0 +1,28 @@
+# Safvex
+> AI automation and web development agency based in Nagpur, India, serving clients worldwide since 2026.
+
+## Main pages
+- [Home](https://www.safvex.in/): Services overview, results, and pricing packages
+- [About](https://www.safvex.in/about/): Founder background and company story
+- [Free Business Analysis](https://www.safvex.in/free-business-analysis/): Free discovery call reviewing a company's website, ad spend, and response times
+- [Nagpur](https://www.safvex.in/nagpur/): Local Nagpur services and service-area page
+- [Results](https://www.safvex.in/results/): Aggregate outcomes and methodology
+- [Work](https://www.safvex.in/work/): Client case studies
+- [Packages](https://www.safvex.in/packages/): Pricing and package tiers
+- [FAQ](https://www.safvex.in/faq/): Frequently asked questions
+- [Contact](https://www.safvex.in/contact/): Contact channels
+
+## Services
+- [Website Development](https://www.safvex.in/services/website-development/): Custom, high-performance business websites
+- [AI Automation](https://www.safvex.in/services/ai-automation/): AI-powered workflow and chatbot automation
+- [WhatsApp Automation](https://www.safvex.in/services/whatsapp-automation/): Automated WhatsApp customer response and booking systems
+- [SEO Services](https://www.safvex.in/services/seo-services/): Search engine optimization
+- [Google Ads](https://www.safvex.in/services/google-ads/): Paid search campaign management
+- [Meta Ads](https://www.safvex.in/services/meta-ads/): Facebook and Instagram ad management
+- [Google Business Profile](https://www.safvex.in/services/google-business-profile/): GBP setup and optimization
+- [Lead Generation](https://www.safvex.in/services/lead-generation/): Lead generation systems for small and mid-sized businesses
+
+## Key facts
+- Founded 2026, based in Nagpur, Maharashtra, India; serves clients worldwide
+- 40+ projects delivered, average 3x lead growth, 98% client retention
+- Contact: safvexsolutions@gmail.com / +91 77769 00037

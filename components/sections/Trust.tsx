@@ -30,10 +30,14 @@ export default function Trust() {
             Trusted digital solutions for businesses ready to grow
           </h2>
           <p className="mt-4 leading-relaxed text-ink-muted">
-            Whether you&rsquo;re launching a startup, expanding an established
-            company, or modernising your operations, Safvex delivers strategic
-            digital solutions that help you work smarter, grow faster, and stay
-            ahead in a competitive market.
+Safvex is an AI automation and web development agency based in
+            Nagpur, India, serving clients worldwide since 2026. Across 40+
+            delivered projects, Safvex clients see an average 3&times;
+            increase in qualified leads and a 98% client retention rate,
+            measured over each client&rsquo;s first 90 days post-launch.
+            Recent results include a 3.4&times; increase in bookings for
+            Abbey Developers within one quarter of automating WhatsApp
+            enquiries, and a 62% reduction in cost-per-lead for Aurum Realty.
           </p>
         </div>
 

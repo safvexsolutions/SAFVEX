@@ -14,7 +14,7 @@ export const site = {
   phoneDisplay: "+91 77769 00037",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "917776900037",
   location: "Nagpur, India — serving clients worldwide",
-  founded: "2023",
+  founded: "2026",
   social: {
     instagram: "https://instagram.com/safvex",
     linkedin: "https://linkedin.com/company/safvex",
